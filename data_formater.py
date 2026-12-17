@@ -35,8 +35,8 @@ def find_age_category(age_str: str, sex: str, year_to_cat: dict[str, str]) -> st
 
 def process_transportation(df: pd.DataFrame) -> pd.DataFrame:
     # Create masks to catch variations of "Vlastní" and "Společná" in the "Doprava" column
-    mask_own = df["Doprava"].str.contains(r"vlastn[íi]?\w*", regex=True, na=False, case=False)
-    mask_shared = df["Doprava"].str.contains(r"spole[čc]?\w*", regex=True, na=False, case=False)
+    mask_own = df["Doprava"].astype("string").str.contains(r"vlastn[íi]?\w*", regex=True, na=False, case=False)
+    mask_shared = df["Doprava"].astype("string").str.contains(r"spole[čc]?\w*", regex=True, na=False, case=False)
 
     conditions = [
         mask_own & mask_shared, # Both present -> leave untouched
